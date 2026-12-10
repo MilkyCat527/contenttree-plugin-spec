@@ -467,7 +467,20 @@
           "type": "boolean",
           "default": false,
           "description": "When true, the invoke request's tree.nodes[*] entries additionally carry id/depth and (when a rendered skin artifact exists) skin_html; the top-level skin object is populated (or explicitly null on silent degrade, never a validation failure) — docs/plugin-system/phase1-implementation.md §6.2."
+        },
+        "include_skin_outputs": {
+          "type": "boolean",
+          "default": false,
+          "description": "Additive opt-in (requires include_skin_html: true). When true, structured skin renderings that publish standalone per-output pages additionally attach a per-node skin_outputs array ([{key, title, html, scripts?, unbounded?, part_ids?}]) along with additive node/skin metadata (skin_format, skin_design_mode, skin_skipped_reason, skin.output_pages_count, skin.skipped_nodes, skin.resolved_mode)."
         }
+      },
+      "if": {
+        "properties": { "include_skin_outputs": { "const": true } },
+        "required": ["include_skin_outputs"]
+      },
+      "then": {
+        "required": ["include_skin_html"],
+        "properties": { "include_skin_html": { "const": true } }
       },
       "description": "Declares which optional, potentially large/sensitive fields of the exported tree this extension point wants inlined into its invoke request (data minimization)."
     }

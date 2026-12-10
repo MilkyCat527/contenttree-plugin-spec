@@ -10,6 +10,19 @@ and this project adheres to a pre-1.0 draft versioning scheme described in
 
 ### Added
 
+- Additive structured H5 skin output delivery within `contract_version`
+  1/2/3:
+  - `schemas/manifest.schema.json`: `inputContract` gains optional
+    boolean `include_skin_outputs` (default `false`), requiring
+    `include_skin_html: true` when enabled.
+  - `schemas/common/fields.schema.json` & `docs/protocol.md`: document
+    additive exported-node skin fields (`skin_format`,
+    `skin_design_mode`, `skin_outputs[]`, `skin_skipped_reason`) and
+    top-level `skin` diagnostics (`resolved_mode`, `output_pages_count`,
+    `skipped_nodes`).
+  - Indexed conformance fixtures and `tests/test_skin_outputs_contract.py`
+    pinning the manifest cross-field rule and backward compatibility.
+
 - `contract_version: 3` — explicit payload transport. The exported tree
   stops being a top-level `tree` property and moves behind a closed,
   discriminated `payload` descriptor

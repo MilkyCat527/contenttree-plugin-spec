@@ -1,0 +1,34 @@
+{
+  "manifest_version": 1,
+  "plugin_id": "com.example.exporter",
+  "name": "Invalid Skin Outputs Type",
+  "version": "1.5.0",
+  "publisher": "Example Publisher",
+  "license": "Apache-2.0",
+  "runtime": {
+    "type": "http-remote"
+  },
+  "supported_contract_versions": [
+    1
+  ],
+  "endpoints": {
+    "invoke": "/actions"
+  },
+  "scopes": [
+    "tree:export:read"
+  ],
+  "extension_points": [
+    {
+      "type": "review-export-action",
+      "action_id": "export-structured",
+      "label": "Export",
+      "input_contract": {
+        "format": "json",
+        "schema_version": 1,
+        "include_skin_html": true,
+        "include_skin_outputs": "yes"
+      },
+      "timeout_seconds": 20
+    }
+  ]
+}

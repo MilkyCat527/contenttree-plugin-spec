@@ -1,0 +1,42 @@
+{
+  "manifest_version": 1,
+  "plugin_id": "com.example.exporter",
+  "name": "Structured Exporter",
+  "version": "1.5.0",
+  "publisher": "Example Publisher",
+  "license": "Apache-2.0",
+  "runtime": {
+    "type": "http-remote"
+  },
+  "supported_contract_versions": [
+    1,
+    2,
+    3
+  ],
+  "capabilities": {
+    "payload_pull": true
+  },
+  "endpoints": {
+    "invoke": "/actions",
+    "operation_status": "/operations/{operation_id}"
+  },
+  "scopes": [
+    "tree:export:read"
+  ],
+  "extension_points": [
+    {
+      "type": "review-export-action",
+      "action_id": "export-structured",
+      "label": "Export",
+      "completion_mode": "deferred",
+      "interaction_mode": "launch_url",
+      "input_contract": {
+        "format": "json",
+        "schema_version": 1,
+        "include_skin_html": true,
+        "include_skin_outputs": true
+      },
+      "timeout_seconds": 20
+    }
+  ]
+}

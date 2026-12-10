@@ -1132,5 +1132,23 @@
     "schema": "schemas/insights/client-batch-v1.schema.json",
     "valid": false,
     "notes": "K4 custom event props reject free-text strings containing whitespace."
+  },
+  {
+    "fixture": "fixtures/manifest/valid/include-skin-outputs.json",
+    "schema": "schemas/manifest.schema.json",
+    "valid": true,
+    "notes": "Additive include_skin_outputs opt-in paired with include_skin_html: true."
+  },
+  {
+    "fixture": "fixtures/manifest/invalid/include-skin-outputs-without-skin-html.json",
+    "schema": "schemas/manifest.schema.json",
+    "valid": false,
+    "notes": "include_skin_outputs: true requires include_skin_html: true."
+  },
+  {
+    "fixture": "fixtures/manifest/invalid/include-skin-outputs-non-boolean.json",
+    "schema": "schemas/manifest.schema.json",
+    "valid": false,
+    "notes": "include_skin_outputs must be a boolean."
   }
 ]
