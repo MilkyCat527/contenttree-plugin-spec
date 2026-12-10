@@ -444,6 +444,46 @@ only when that plugin also advertises `capabilities.payload_pull`. A
 `1`/`2` plugin handed more data than an inline request can carry
 receives an explicit failure rather than an unfamiliar payload shape.
 
+### Structured H5 skin outputs (`include_skin_outputs`)
+
+Action extension points that already opt in to `input_contract.include_skin_html:
+true` MAY additionally declare `input_contract.include_skin_outputs: true`
+(default `false`). Setting `include_skin_outputs: true` without
+`include_skin_html: true` is rejected by `schemas/manifest.schema.json`.
+
+This extension stays strictly additive within `contract_version` 1/2/3
+(and plugins enabling it SHOULD support `contract_version: 3` with
+`capabilities.payload_pull: true`, because multi-output or unbounded H5
+artifacts easily exceed the 5 MiB inline ceiling):
+
+- **Node-level additive fields** inside the exported `tree.nodes[*]`
+  entries when skin resolution runs:
+  - `skin_html` — single whole-page HTML string (legacy field). When a
+    structured rendering's stored whole page is only a static compiled
+    skeleton (`skin_design_mode` is not `"creative"`) and exactly one
+    standalone output page was published, the host promotes that
+    standalone output page's HTML into `skin_html` so existing
+    single-page consumers still receive the designed artifact.
+  - `skin_format` — optional string describing the rendering format
+    (e.g. `"page_v1"`, `"parts_v1"`, `"parts_v2"`).
+  - `skin_design_mode` — optional string describing the visual authoring
+    mode (e.g. `"creative"`, `"unbounded"`, `"blueprint"`,
+    `"deterministic"`).
+  - `skin_outputs` — present only when `include_skin_outputs: true` and
+    the node published standalone per-output pages. Array of objects:
+    `{ "key": str, "title": str, "html": str, "scripts"?: bool,
+    "unbounded"?: bool, "part_ids"?: [str] }`.
+  - `skin_skipped_reason` — optional machine-readable code attached when
+    a node's completed rendering could not be delivered (e.g.
+    `"media_delivery_not_supported"`, `"source_changed"`,
+    `"storage_error"`, `"editorial_mismatch"`).
+- **Top-level `skin` metadata** MAY additionally report:
+  - `resolved_mode` — `"explicit_usage"` | `"merged"` | `"live"`.
+  - `output_pages_count` — total number of standalone output pages
+    attached across all matched nodes.
+  - `skipped_nodes` — list of `{ "node_id": str, "reason": str }` entries
+    summarizing nodes skipped during skin materialization.
+
 ## contract_version 4 — `node.generate` BYOA executor extension point
 
 `contract_version: 4` extends the deferred + out-of-band pull protocol
